@@ -25,6 +25,8 @@ import com.cartas.backend.scryfall.service.ScryfallCardLookupService;
 @Transactional(readOnly = true)
 public class DeckService {
 
+    private final DeckSizePolicy deckSizePolicy;
+
     private final DeckRepository deckRepository;
 
     private final ScryfallCardLookupService scryfallCardLookupService;
@@ -34,11 +36,12 @@ public class DeckService {
     private final CopyLimitPolicy copyLimitPolicy;
 
     public DeckService(DeckRepository deckRepository, ScryfallCardLookupService scryfallCardLookupService,
-            DeckCardRepository deckCardRepository, CopyLimitPolicy copyLimitPolicy) {
+            DeckCardRepository deckCardRepository, CopyLimitPolicy copyLimitPolicy, DeckSizePolicy deckSizePolicy) {
         this.deckRepository = deckRepository;
         this.scryfallCardLookupService = scryfallCardLookupService;
         this.deckCardRepository = deckCardRepository;
         this.copyLimitPolicy = copyLimitPolicy;
+        this.deckSizePolicy = deckSizePolicy;
     }
 
     // Deck Transactions
@@ -47,9 +50,10 @@ public class DeckService {
     public DeckResponse createDeck(String name, UUID commanderScryfallId, DeckFormat format) {
         String trimmedName = name.trim();
         if (deckRepository.existsByNameIgnoreCase(trimmedName)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A deck named '" + trimmedName + "' already exists.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "A deck named '" + trimmedName + "' already exists.");
         }
-        
+
         DeckEntity deck = new DeckEntity(trimmedName);
         deck.setCommanderScryfallId(commanderScryfallId);
         if (commanderScryfallId != null) {
@@ -75,7 +79,8 @@ public class DeckService {
     public DeckResponse renameDeck(UUID deckId, String newName) {
         String trimmedName = newName.trim();
         if (deckRepository.existsByNameIgnoreCaseAndIdNot(trimmedName, deckId)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A deck named '" + trimmedName + "' already exists.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "A deck named '" + trimmedName + "' already exists.");
         }
         DeckEntity deck = findDeckById(deckId);
         deck.setName(trimmedName);
@@ -92,12 +97,14 @@ public class DeckService {
     @Transactional
     public DeckResponse addCard(UUID deckId, AddCardRequest request) {
         DeckEntity deck = findDeckById(deckId);
+        deckSizePolicy.validateDeckSize(deck.getFormat(), currentDeckSize(deck) + request.getQuantity());
         ScryfallLookupResult cardInfo = scryfallCardLookupService.lookupCard(request.getScryfallId());
 
         if (deck.getCommanderScryfallId() != null) {
             isAddCardCommander(deck.getCommanderOracleId(), cardInfo.oracleId());
         }
-        Optional<DeckCardEntity> existing = deckCardRepository.findByDeck_IdAndOracleId(deck.getId(), cardInfo.oracleId());
+        Optional<DeckCardEntity> existing = deckCardRepository.findByDeck_IdAndOracleId(deck.getId(),
+                cardInfo.oracleId());
         if (existing.isPresent()) {
             DeckCardEntity card = existing.get();
             int resultQuantity = card.getQuantity() + request.getQuantity();
@@ -119,10 +126,13 @@ public class DeckService {
         DeckEntity deck = findDeckById(deckId);
         ScryfallLookupResult cardInfo = scryfallCardLookupService.lookupCard(request.getScryfallId());
 
-        Optional<DeckCardEntity> existing = deckCardRepository.findByDeck_IdAndOracleId(deck.getId(), cardInfo.oracleId());
+        Optional<DeckCardEntity> existing = deckCardRepository.findByDeck_IdAndOracleId(deck.getId(),
+                cardInfo.oracleId());
         if (existing.isPresent()) {
             DeckCardEntity card = existing.get();
+            int oldQuantity = card.getQuantity();
             copyLimitPolicy.validateCopyLimit(deck.getFormat(), cardInfo.isBasicLand(), request.getQuantity());
+            deckSizePolicy.validateDeckSize(deck.getFormat(), currentDeckSize(deck) + (request.getQuantity() - oldQuantity));
             card.setScryfallId(request.getScryfallId());
             card.setQuantity(request.getQuantity());
         } else {
@@ -136,7 +146,8 @@ public class DeckService {
         DeckEntity deck = findDeckById(deckId);
         ScryfallLookupResult cardInfo = scryfallCardLookupService.lookupCard(scryfallId);
 
-        Optional<DeckCardEntity> existing = deckCardRepository.findByDeck_IdAndOracleId(deck.getId(), cardInfo.oracleId());
+        Optional<DeckCardEntity> existing = deckCardRepository.findByDeck_IdAndOracleId(deck.getId(),
+                cardInfo.oracleId());
         if (existing.isPresent()) {
             DeckCardEntity card = existing.get();
             deck.removeCard(card);
@@ -151,10 +162,13 @@ public class DeckService {
         DeckEntity deck = findDeckById(deckId);
         ScryfallLookupResult cardInfo = scryfallCardLookupService.lookupCard(commanderScryfallId);
 
-        Optional<DeckCardEntity> existing = deckCardRepository.findByDeck_IdAndOracleId(deck.getId(), cardInfo.oracleId());
+        Optional<DeckCardEntity> existing = deckCardRepository.findByDeck_IdAndOracleId(deck.getId(),
+                cardInfo.oracleId());
         if (existing.isPresent()) {
-            // Possibly have logic to eventually move card from in the deck to the commander slot, but for now just throw an error.
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Commander cannot be a card already in the deck.");
+            // Possibly have logic to eventually move card from in the deck to the commander
+            // slot, but for now just throw an error.
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Commander cannot be a card already in the deck.");
         }
 
         isCardValidForCommanderSpot(cardInfo);
@@ -175,7 +189,6 @@ public class DeckService {
 
         return toResponse(deck);
     }
-
 
     // Private Helper Methods
 
@@ -209,13 +222,24 @@ public class DeckService {
 
     private static void isAddCardCommander(UUID currentCommanderOracleId, UUID oracleId) {
         if (currentCommanderOracleId.equals(oracleId)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Card is already set as the commander of this deck.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Card is already set as the commander of this deck.");
         }
     }
 
     private static void isCardValidForCommanderSpot(ScryfallLookupResult cardInfo) {
         if (!cardInfo.isCommanderEligible()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Commander must be a legendary creature or the oracle text mentions this can be a commander.");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Commander must be a legendary creature or the oracle text mentions this can be a commander.");
         }
+    }
+
+    private int currentDeckSize(DeckEntity deck) {
+        List<DeckCardEntity> cards = deck.getCards();
+        int result = 0;
+        for (DeckCardEntity card : cards) {
+            result += card.getQuantity();
+        }
+        return deck.getFormat().isExactSize() ? result + 1 : result;
     }
 }
