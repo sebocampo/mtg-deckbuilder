@@ -11,6 +11,11 @@
     (confirmed)="confirmDelete()" (cancelled)="deckToDelete.set(null)" />
   }
 
+  @if (removeCommanderFromDeck(); as deck) {
+  <app-confirm-dialog title="Remove commander?" [message]="'&quot;' + deck.name + '&quot; will have commander removed.'"
+    (confirmed)="confirmRemoveCommander()" (cancelled)="removeCommanderFromDeck.set(null)" />
+  }
+
   <div class="deck-title">
     @if(editing()) {
     <input id="deck-name" type="text" class="deck-name-input" name="newDeckName" [ngModel]="deckName()"
@@ -47,6 +52,15 @@
       <div class="stat">
         <span class="stat-label">Commander</span>
         <span class="stat-value">{{ currentDeck.commanderScryfallId ? 'Selected' : 'Not selected' }}</span>
+        @if(currentDeck.commanderScryfallId === null) {
+        <button type="button" class="btn btn-ghost btn-sm" (click)="addCommanderPopup(true)" aria-label="Add Commander"
+          title="Add Commander">
+          Add Commander
+        </button>
+        } @else {
+        <button type="button" class="btn btn-danger btn-sm push-right"
+          (click)="removeCommanderFromDeck.set(currentDeck)">Remove Commander</button>
+        }
       </div>
       }
     </div>
@@ -72,7 +86,7 @@
           <span>×{{ card.quantity }}</span>
         </div>
 
-        <button type="button" class ="btn btn-ghost btn-sm" (click)="removeCard(card.id)">
+        <button type="button" class="btn btn-ghost btn-sm" (click)="removeCard(card.id)">
           Remove
         </button>
       </div>
@@ -90,5 +104,10 @@
   } @else {
   <h1>Deck not found</h1>
   <p>This deck doesn't exist or hasn't been loaded.</p>
+  }
+
+  @if(addCommander()) {
+  <app-card-search-dialog title="Choose a commander" [extraQuery]="commanderQuery"
+    (cardPicked)="onCommanderChosen($event)" (cancelled)="addCommander.set(false)" />
   }
 </main>

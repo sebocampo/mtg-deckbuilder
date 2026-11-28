@@ -1,0 +1,46 @@
+<div class="overlay" (click)="cancelled.emit()">
+    <div class="panel" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+
+        <div class="panel-header">
+            <h2>{{ title() }}</h2>
+            <button type="button" class="close-button" (click)="cancelled.emit()">✕</button>
+        </div>
+
+        <div class="search-field">
+            <input #searchBox type="search" (input)="onSearchText(searchBox.value)" placeholder="Search cards..."
+                aria-label="Search Magic cards" autofocus />
+        </div>
+
+        @if (error()) {
+        <p class="error-banner" role="alert">{{ error() }}</p>
+        }
+
+        @if (state(); as state) {
+        @if (state.status === 'idle') {
+        <div class="status-message">Type at least 2 characters to search.</div>
+        } @else if (state.status === 'loading') {
+        <div class="status-message">Searching...</div>
+        } @else if (state.status === 'error') {
+        <div class="status-message">{{ state.message }}</div>
+        } @else {
+        <div class="results">
+            <div class="card-grid">
+                @for (card of state.cards; track card.id) {
+                <button type="button" class="card-result" (click)="cardPicked.emit(card)">
+                    @if (getImage(card)) {
+                    <img [src]="getImage(card)" [alt]="card.name" />
+                    } @else {
+                    <span class="image-placeholder">{{ card.name }}</span>
+                    }
+                    <span class="card-name">{{ card.name }}</span>
+                </button>
+                } @empty {
+                <div class="status-message">{{ state.message }}</div>
+                }
+            </div>
+        </div>
+        }
+        }
+
+    </div>
+</div>

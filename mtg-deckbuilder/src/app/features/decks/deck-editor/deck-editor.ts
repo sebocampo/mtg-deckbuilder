@@ -11,10 +11,11 @@ import { Deck, deckCardCount } from '../models/deck.model';
 import { DeckFormat } from '../models/deck.format';
 import { FormsModule } from '@angular/forms';
 import { ConfirmDialog } from '../../../shared/ui/confirm-dialog/confirm-dialog';
+import { CardSearchDialog } from '../../cards/ui/card-search-dialog/card-search-dialog';
 @Component({
   selector: 'app-deck-editor',
   standalone: true,
-  imports: [RouterLink, AsyncPipe, FormsModule, ConfirmDialog],
+  imports: [RouterLink, AsyncPipe, FormsModule, ConfirmDialog, CardSearchDialog],
   templateUrl: './deck-editor.html',
   styleUrl: './deck-editor.scss',
 })
@@ -45,6 +46,12 @@ export class DeckEditor {
   }
 
   protected readonly deckToDelete = signal<Deck | null>(null);
+  protected readonly removeCommanderFromDeck = signal<Deck | null>(null);
+
+  protected readonly addCommander = signal(false);
+
+  protected readonly commanderQuery =
+    '((t:legendary t:creature) or o:"can be your commander")';
 
   confirmDelete(): void {
     const deck = this.deckToDelete();
@@ -53,6 +60,14 @@ export class DeckEditor {
       this.deckToDelete.set(null);
       this.router.navigate(['/decks']);
     });
+  }
+
+  confirmRemoveCommander(): void {
+    const deck = this.removeCommanderFromDeck();
+    if (!deck) return;
+    this.deckStore.removeCommander(deck.id, () => {
+      this.removeCommanderFromDeck.set(null);
+    })
   }
 
   toggleEdit(flag: boolean): void {
@@ -102,6 +117,17 @@ export class DeckEditor {
     this.deckStore.renameDeck(this.id(), newName, () =>
       this.toggleEdit(false)
     );
+  }
+
+  addCommanderPopup(flag: boolean): void {
+    this.addCommander.set(flag);
+    this.deckStore.clearError();
+  }
+
+  onCommanderChosen(card: MtgCard): void {
+    this.deckStore.setCommander(this.id(), card.id, () => {
+      this.addCommanderPopup(false);
+    });
   }
 
 }

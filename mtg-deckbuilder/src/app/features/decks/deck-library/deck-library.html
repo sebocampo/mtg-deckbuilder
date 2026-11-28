@@ -12,7 +12,7 @@
     </section>
     <section class="decks-grid">
         @if(error()) {
-            <p class="error">{{ error() }}</p>
+        <p class="error">{{ error() }}</p>
         }
         @for (deck of decks(); track deck.id) {
         <a class="deck-card deck-link" [routerLink]="['/decks', deck.id]">
@@ -20,9 +20,11 @@
                 <h2>{{ deck.name }}</h2>
                 <h4>{{ deck.format }}</h4>
                 <p>{{ deckCardCount(deck) }} cards</p>
+                @if( deck.format === 'COMMANDER') {
                 <p>
                     {{ deck.commanderScryfallId ? 'Commander selected' : 'No commander yet' }}
                 </p>
+                }
             </div>
         </a>
         } @empty {
