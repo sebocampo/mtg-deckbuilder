@@ -117,7 +117,7 @@ public class DeckService {
 
     // Private Methods
 
-    protected static void isCardValidForCommanderSpot(ScryfallLookupResult cardInfo) {
+    private static void isCardValidForCommanderSpot(ScryfallLookupResult cardInfo) {
         if (!cardInfo.isCommanderEligible()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
                     "Commander must be a legendary creature or the oracle text mentions this can be a commander.");
