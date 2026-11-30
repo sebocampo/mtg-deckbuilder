@@ -10,10 +10,11 @@
 # - Basic lands merge by quantity and stay copy-limit exempt (Forest x8).
 # - Final counts are exact: 86 rows, quantities sum to 99, +1 commander = 100.
 #
-# What it does NOT prove (by design, decision 18): deck SIZE is derived, never
-# enforced on add. The 101st-card probe at the end is an INFO line, not a
-# check - today it returns 200. When deck-size validation lands, that probe
-# becomes a real check expecting a 400.
+# Deck SIZE is derived, never stored (decision 18). Since the Sprint 3
+# max-size task, size IS enforced on add for exact-size formats: the
+# 101st-card probe at the end is a real check expecting a 400, and the
+# deck must still total exactly 100 afterwards. (Baseline before the task:
+# the same probe returned 200 - run recorded Nov 28, 2026.)
 #
 # Needs: backend running on http://localhost:8081 AND internet access
 # (card names are resolved to Scryfall ids via api.scryfall.com).
@@ -191,15 +192,14 @@ Check "total deck size is exactly 100 (99 + commander)" (($copies + 1) -eq 100 -
 $forest = @($final.Body.cards | Where-Object { $_.quantity -eq 8 })
 Check "Forest merged into one row of 8 (basic-land exemption)" ($forest.Count -eq 1)
 
-# INFO only - NOT a check: the 101st card. Deck size is derived, never
-# enforced on add (decision 18), so today this returns 200. When size
-# validation lands, this probe becomes a check expecting 400.
+# The 101st card: size is enforced on add for exact-size formats, so this
+# is a real check expecting 400 - and the deck must be untouched by it.
 $extraId = Resolve-Id "Colossal Dreadmaw"
-if ($extraId) {
-    $probe = Call POST "$base/decks/$deckId/cards" @{ scryfallId = $extraId; quantity = 1 }
-    Write-Host "INFO  101st card (Colossal Dreadmaw) add returned HTTP $($probe.Status) - size not enforced on add (decision 18)" -ForegroundColor Cyan
-    if ($probe.Status -eq 200) { Call DELETE "$base/decks/$deckId/cards/$extraId" | Out-Null }
-}
+$probe = Call POST "$base/decks/$deckId/cards" @{ scryfallId = $extraId; quantity = 1 }
+Check "101st card rejected (400, deck size cap)" ($probe.Status -eq 400)
+$afterProbe = Call GET "$base/decks/$deckId"
+$afterCopies = ($afterProbe.Body.cards | Measure-Object -Property quantity -Sum).Sum
+Check "rejected 101st card changed nothing (still 100)" (($afterCopies + 1) -eq 100)
 
 # Cleanup: the test deck deletes itself; a 404 afterwards proves it.
 Call DELETE "$base/decks/$deckId" | Out-Null

@@ -12,33 +12,33 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.cartas.backend.decks.controller.dto.AddCardRequest;
 import com.cartas.backend.decks.controller.dto.DeckResponse;
-import com.cartas.backend.decks.service.DeckService;
+import com.cartas.backend.decks.service.DeckCardService;
 
 import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/decks/{deckId}/cards")
 public class DeckCardController {
-    private final DeckService deckService;
+    private final DeckCardService deckCardService;
 
-    public DeckCardController(DeckService deckService) {
-        this.deckService = deckService;
+    public DeckCardController(DeckCardService deckCardService) {
+        this.deckCardService = deckCardService;
     }
 
     @PostMapping
     public DeckResponse addCard(@PathVariable UUID deckId, @Valid @RequestBody AddCardRequest request) {
-        return deckService.addCard(deckId, request);
+        return deckCardService.addCard(deckId, request);
     }
 
     // This covers both updating quantity of card and updating the scryfallId(the printing) of the card in the deck
     @PatchMapping
     public DeckResponse updateCard(@PathVariable UUID deckId, @Valid @RequestBody AddCardRequest request) {
-        return deckService.updateCard(deckId, request);
+        return deckCardService.updateCard(deckId, request);
     }
 
     // This is remove all copies, irrespective of the quantity, of a card from the deck. If you want to remove a specific quantity, use the updateCard endpoint with a lower quantity.
     @DeleteMapping("/{scryfallId}")
     public DeckResponse removeCard(@PathVariable UUID deckId, @PathVariable UUID scryfallId) {
-        return deckService.removeCard(deckId, scryfallId);
+        return deckCardService.removeCard(deckId, scryfallId);
     }
 }
