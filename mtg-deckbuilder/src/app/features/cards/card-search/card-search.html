@@ -1,21 +1,23 @@
 <main class="search-page">
   <div class="page-heading">
-    @if (isDeckMode && currentDeck) {
-    <button type="button" class="back-link" (click)="backToDeck()">
-      ← Return to {{ currentDeck.name }}
-    </button>
-    <p class="eyebrow">DECK BUILDER</p>
-    <h1>Add Cards to Deck</h1>
-    <p class="subtitle">
-      Search cards to add to {{ currentDeck.name }}.
-    </p>
-    } @else {
-    <p class="eyebrow">MAGIC CARD DATABASE</p>
-    <h1>Discover Cards</h1>
-    <p class="subtitle">
-      Search Magic: The Gathering cards.
-    </p>
-    }
+    <div>
+      @if (isDeckMode && currentDeck) {
+      <button type="button" class="back-link" (click)="backToDeck()">
+        ← Return to {{ currentDeck.name }}
+      </button>
+      <p class="eyebrow">DECK BUILDER</p>
+      <h1>Add Cards to Deck</h1>
+      <p class="subtitle">
+        Search cards to add to {{ currentDeck.name }}.
+      </p>
+      } @else {
+      <p class="eyebrow">MAGIC CARD DATABASE</p>
+      <h1>Discover Cards</h1>
+      <p class="subtitle">
+        Search Magic: The Gathering cards.
+      </p>
+      }
+    </div>
   </div>
 
 
