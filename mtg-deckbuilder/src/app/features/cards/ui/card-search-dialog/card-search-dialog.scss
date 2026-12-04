@@ -36,25 +36,6 @@
   cursor: pointer;
 }
 
-.search-field {
-  margin: 20px 0 16px;
-
-  input {
-    width: 100%;
-    padding: 16px 18px;
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid #41465c;
-    border-radius: 12px;
-    outline: none;
-    font-size: 16px;
-
-    &:focus {
-      border-color: var(--accent);
-    }
-  }
-}
-
 .results {
   overflow-y: auto;
   min-height: 0;
@@ -64,58 +45,4 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-}
-
-.card-result {
-  background: transparent;
-  color: var(--text);
-  border: none;
-  padding: 0;
-  text-align: left;
-  cursor: pointer;
-  min-width: 0;
-
-  img {
-    width: 100%;
-    aspect-ratio: 488 / 680;
-    object-fit: contain;
-    border-radius: 10px;
-    transition: transform 150ms ease;
-  }
-
-  &:hover img {
-    transform: translateY(-5px);
-  }
-}
-
-.card-name {
-  display: block;
-  margin-top: 8px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.image-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 488 / 680;
-  padding: 12px;
-  background: var(--surface);
-  border-radius: 10px;
-}
-
-.status-message {
-  padding: 48px 16px;
-  text-align: center;
-  color: var(--muted);
-}
-
-.error-banner {
-  margin: 0 0 16px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 14px;
-  color: var(--error);
-  background: color-mix(in srgb, var(--error) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
 }

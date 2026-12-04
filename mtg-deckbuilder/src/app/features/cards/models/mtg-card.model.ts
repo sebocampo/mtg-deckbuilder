@@ -37,3 +37,10 @@ export interface ScryfallSearchResponse {
     next_page?: string;
     data: MtgCard[];
 }
+
+export function getImage(card: MtgCard): string {
+    return card.image_uris?.normal
+        ?? card.card_faces?.find(face => face.image_uris)
+            ?.image_uris?.normal
+        ?? '';
+}

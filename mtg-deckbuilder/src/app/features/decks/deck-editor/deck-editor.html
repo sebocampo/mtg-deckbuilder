@@ -22,9 +22,6 @@
       (ngModelChange)="deckName.set($event)" [placeholder]="currentDeck.name" maxlength="60" required />
     <button type="button" class="btn btn-primary" (click)="renameDeck(deckName())">Save</button>
     <button type="button" class="btn btn-ghost" (click)="toggleEdit(false)">Cancel</button>
-    @if (error()) {
-    <p class="error">{{ error() }}</p>
-    }
     } @else {
     <h1>{{ currentDeck.name }}</h1>
     <button type="button" class="btn btn-ghost btn-sm" (click)="toggleEdit(true)" aria-label="Rename deck"
@@ -64,9 +61,11 @@
       </div>
       }
     </div>
-    <a class="add-cards-button" [routerLink]="['/decks', id(), 'add-cards']">+ Add Cards</a>
+    <a class="btn btn-primary" [routerLink]="['/decks', id(), 'add-cards']">+ Add Cards</a>
   </section>
-
+  @if (error()) {
+  <p class="error">{{ error() }}</p>
+  }
   <section class="deck-cards">
     <h2>Cards in Deck</h2>
 
@@ -108,6 +107,6 @@
 
   @if(addCommander()) {
   <app-card-search-dialog title="Choose a commander" [extraQuery]="commanderQuery"
-    (cardPicked)="onCommanderChosen($event)" (cancelled)="addCommander.set(false)" />
+    (cardPicked)="onCommanderChosen($event)" (cancelled)="addCommanderPopup(false)" />
   }
 </main>

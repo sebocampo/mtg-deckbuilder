@@ -1,19 +1,12 @@
 import { Component, inject, input, output, signal } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import { MtgCard } from '../../models/mtg-card.model';
+import { getImage, MtgCard } from '../../models/mtg-card.model';
 import { ScryfallService } from '../../data-access/scryfall';
 import { DeckStore } from '../../../decks/data-access/deck.store';
-
-interface SearchState {
-    status: 'idle' | 'loading' | 'success' | 'error';
-    cards: MtgCard[];
-    message?: string;
-}
+import { SearchState } from '../../models/search-state.model';
 
 @Component({
     selector: 'app-card-search-dialog',
     standalone: true,
-    imports: [ReactiveFormsModule],
     templateUrl: './card-search-dialog.html',
     styleUrl: './card-search-dialog.scss',
     host: { '(document:keydown.escape)': 'cancelled.emit()' }
@@ -28,6 +21,9 @@ export class CardSearchDialog {
 
     readonly cardPicked = output<MtgCard>();
     readonly cancelled = output<void>();
+
+
+    protected readonly getImage = getImage;
 
     protected readonly state = signal<SearchState>({ status: 'idle', cards: [] });
 
@@ -58,11 +54,5 @@ export class CardSearchDialog {
                 ? { status: 'success', cards: [], message: 'No matching cards found.' }
                 : { status: 'error', cards: [], message: 'Unable to search cards. Please try again.' })
         });
-    }
-
-    getImage(card: MtgCard): string {
-        return card.image_uris?.normal
-            ?? card.card_faces?.find(face => face.image_uris)?.image_uris?.normal
-            ?? '';
     }
 }

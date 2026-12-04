@@ -15,13 +15,8 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { DeckStore } from '../../decks/data-access/deck.store';
 import { ScryfallService } from '../data-access/scryfall';
-import { MtgCard } from '../models/mtg-card.model';
-
-interface SearchState {
-  status: 'idle' | 'loading' | 'success' | 'error';
-  cards: MtgCard[];
-  message?: string;
-}
+import { getImage, MtgCard } from '../models/mtg-card.model';
+import { SearchState } from '../models/search-state.model';
 
 @Component({
   selector: 'app-card-search',
@@ -54,6 +49,8 @@ export class CardSearch {
   protected readonly searchControl = new FormControl('', {
     nonNullable: true
   });
+
+  protected readonly getImage = getImage;
 
   protected readonly selectedCard = signal<MtgCard | null>(null);
 
@@ -91,14 +88,6 @@ export class CardSearch {
       );
     })
   );
-
-  getImage(card: MtgCard): string {
-    return card.image_uris?.normal
-      ?? card.card_faces?.find(face => face.image_uris)
-        ?.image_uris?.normal
-      ?? '';
-  }
-
 
   openPreview(card: MtgCard): void {
     this.addedMessage.set('');

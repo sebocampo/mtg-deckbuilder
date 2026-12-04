@@ -19,7 +19,7 @@
       <input id="deck-name" type="text" name="deckName" [ngModel]="deckName()" (ngModelChange)="deckName.set($event)"
         placeholder="e.g. Goblin Mayhem" maxlength="60" required />
 
-      <button type="submit" class="create-button" [disabled]="!deckName().trim()">
+      <button type="submit" class="btn btn-primary" [disabled]="!deckName().trim()">
         Create Deck
       </button>
     </form>

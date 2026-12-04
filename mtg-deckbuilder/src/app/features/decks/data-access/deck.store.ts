@@ -2,6 +2,7 @@ import { Injectable, signal, computed, inject } from '@angular/core';
 import { Deck, DeckCard } from '../models/deck.model';
 import { DeckService } from './deck.service';
 import { DeckFormat } from '../models/deck.format';
+import { Observable } from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
@@ -80,7 +81,7 @@ export class DeckStore {
     setCommander(deckId: string, commanderScryfallId: string, onSuccess?: () => void): void {
         this.deckService.setCommander(deckId, commanderScryfallId).subscribe({
             next: updatedDeck => {
-                this._decks.update(decks => decks.map(deck => deck.id === deckId ? updatedDeck : deck));
+                this.replaceDeck(updatedDeck)
                 this._error.set(null);
                 onSuccess?.();
             },
@@ -93,7 +94,7 @@ export class DeckStore {
     removeCommander(deckId: string, onSuccess?: () => void): void {
         this.deckService.removeCommander(deckId).subscribe({
             next: updatedDeck => {
-                this._decks.update(decks => decks.map(deck => deck.id === deckId ? updatedDeck : deck));
+                this.replaceDeck(updatedDeck)
                 this._error.set(null);
                 onSuccess?.();
             },
@@ -106,7 +107,7 @@ export class DeckStore {
     addCardToDeck(deckId: string, card: DeckCard, onSuccess?: () => void): void {
         this.deckService.addCardToDeck(deckId, card.scryfallId, card.quantity).subscribe({
             next: updatedDeck => {
-                this._decks.update(decks => decks.map(deck => deck.id === deckId ? updatedDeck : deck));
+                this.replaceDeck(updatedDeck)
                 this._error.set(null);
                 onSuccess?.();
             },
@@ -119,7 +120,7 @@ export class DeckStore {
     updateCardQuantity(deckId: string, card: DeckCard, onSuccess?: () => void): void {
         this.deckService.updateCardQuantity(deckId, card.scryfallId, card.quantity).subscribe({
             next: updatedDeck => {
-                this._decks.update(decks => decks.map(deck => deck.id === deckId ? updatedDeck : deck));
+                this.replaceDeck(updatedDeck)
                 this._error.set(null);
                 onSuccess?.();
             },
@@ -132,7 +133,7 @@ export class DeckStore {
     removeCard(deckId: string, scryfallId: string, onSuccess?: () => void): void {
         this.deckService.removeCardFromDeck(deckId, scryfallId).subscribe({
             next: updatedDeck => {
-                this._decks.update(decks => decks.map(deck => deck.id === deckId ? updatedDeck : deck));
+                this.replaceDeck(updatedDeck)
                 this._error.set(null);
                 onSuccess?.();
             },
@@ -144,5 +145,11 @@ export class DeckStore {
 
     clearError(): void {
         this._error.set(null);
+    }
+
+    private replaceDeck(updatedDeck: Deck): void {
+        this._decks.update(decks =>
+            decks.map(deck => (deck.id === updatedDeck.id ? updatedDeck : deck)),
+        );
     }
 }
