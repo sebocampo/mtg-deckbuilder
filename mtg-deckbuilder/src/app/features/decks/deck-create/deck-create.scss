@@ -25,18 +25,20 @@ form {
 }
 
 label {
-  font-weight: 600;
   font-size: 14px;
+  font-weight: 600;
 }
 
-input {
+input,
+select {
   width: 100%;
   padding: 14px;
-  color: var(--text);
-  background: var(--background);
   border: 1px solid #41465c;
   border-radius: 10px;
   outline: none;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
 
   &:focus {
     border-color: var(--accent);

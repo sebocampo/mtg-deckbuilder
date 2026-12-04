@@ -1,101 +1,96 @@
 :host {
-    display: block;
-    min-height: 100dvh;
-    color: var(--text);
-    background: var(--background);
+  display: block;
+  min-height: 100dvh;
+  color: var(--text);
+  background: var(--background);
 }
 
 .app-shell {
-    min-height: 100dvh;
-    padding-bottom: 90px;
+  min-height: 100dvh;
+  padding-bottom: 90px;
 }
 
 .topbar {
-    height: 72px;
-    padding: 0 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #141824;
-    border-bottom: 1px solid #293044;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding: 0 24px;
+  border-bottom: 1px solid #293044;
+  background: #141824;
 }
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: 3px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
 }
 
 .brand-mark {
-    color: var(--accent);
-    font-size: 30px;
+  color: var(--accent);
+  font-size: 30px;
 }
 
 .profile-icon {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: #413266;
-    font-weight: 700;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #413266;
+  font-weight: 700;
 }
 
 .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    gap: 50px;
-    padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
-    background: #151927f5;
-    border-top: 1px solid #34384d;
-    z-index: 10;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid #34384d;
+  background: #151927f5;
 }
 
-
 .nav-content {
-    width: min(1100px, 100%);
-    margin: 0 auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  width: min(1100px, 100%);
+  margin: 0 auto;
 }
 
 .nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 64px;
+  padding: 6px 12px;
+  color: var(--muted);
+  font-size: 11px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 150ms ease;
 
-    min-width: 64px;
-    padding: 6px 12px;
+  &:hover {
+    color: var(--text);
+  }
 
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 11px;
-
-    cursor: pointer;
-    transition: color 150ms ease;
-
-    &:hover {
-        color: var(--text);
-    }
-
-    &.active {
-        color: var(--accent);
-    }
+  &.active {
+    color: var(--accent);
+  }
 }
 
 .nav-icon {
-    font-size: 24px;
-    line-height: 1;
+  font-size: 24px;
+  line-height: 1;
 }

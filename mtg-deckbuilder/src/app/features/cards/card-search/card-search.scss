@@ -19,19 +19,19 @@ h1 {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.85);
   display: grid;
   place-items: center;
   padding: 24px;
+  background: rgba(0, 0, 0, 0.85);
 }
 
 .preview-panel {
   width: min(100%, 380px);
   max-height: 90dvh;
-  overflow: auto;
-  background: var(--surface);
   padding: 20px;
+  overflow: auto;
   border-radius: 18px;
+  background: var(--surface);
   text-align: center;
 
   img {
@@ -53,13 +53,11 @@ h1 {
   display: block;
   margin-left: auto;
   margin-bottom: 16px;
-  background: transparent;
   border: 0;
+  background: transparent;
   color: var(--accent);
   cursor: pointer;
 }
-
-
 .deck-actions {
   display: flex;
   flex-direction: column;
@@ -77,9 +75,9 @@ h1 {
 }
 
 .success-message {
+  margin: 0;
   color: #86efac;
   font-size: 13px;
-  margin: 0;
 }
 
 @media (max-width: 700px) {
@@ -95,5 +93,4 @@ h1 {
   h1 {
     font-size: 28px;
   }
-
 }
