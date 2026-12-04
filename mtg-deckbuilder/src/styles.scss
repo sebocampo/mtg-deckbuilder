@@ -6,6 +6,7 @@
   --muted: #929aaf;
   --accent: #a78bfa;
   --error: #f87171;
+  --border: #34384d;
 
   --mana-w: #fffbd5;
   --mana-u: #0e68ab;
@@ -88,7 +89,7 @@ body {
   input {
     width: 100%;
     padding: 16px 18px;
-    border: 1px solid #41465c;
+    border: 1px solid var(--border);
     border-radius: 12px;
     outline: none;
     background: var(--surface);
