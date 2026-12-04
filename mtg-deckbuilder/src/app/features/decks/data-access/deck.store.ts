@@ -55,7 +55,7 @@ export class DeckStore {
 
         this.deckService.renameDeck(id, updatedName).subscribe({
             next: updatedDeck => {
-                this._decks.update(decks => decks.map(deck => deck.id === id ? updatedDeck : deck));
+                this.replaceDeck(updatedDeck);
                 this._error.set(null);
                 onSuccess?.();
             },

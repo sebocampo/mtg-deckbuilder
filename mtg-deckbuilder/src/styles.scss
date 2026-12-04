@@ -47,14 +47,25 @@ body {
   }
 }
 
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
 .back-link {
   color: var(--muted);
   text-decoration: none;
+  font: inherit;
   font-size: 14px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 
-  &:hover {
-    color: var(--accent);
-  }
+  &:hover { color: var(--accent); }
 }
 
 .search-field {
@@ -178,4 +189,11 @@ input {
 
 .push-right {
   margin-left: auto;
+}
+
+@media (max-width: 600px) {
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
