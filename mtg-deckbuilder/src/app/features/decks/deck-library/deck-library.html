@@ -60,14 +60,10 @@
             </div>
         </a>
         } @empty {
-        @if (filteredDecks().length === 0) {
-        <p class="subtitle">
-            No decks match your search criteria.
-        </p>
+        @if (decks().length === 0) {
+        <p class="subtitle">You have no decks yet. Click the button above to create your first deck!</p>
         } @else {
-        <p class="subtitle">
-            You have no decks yet. Click the button above to create your first deck!
-        </p>
+        <p class="subtitle">No decks match your search criteria.</p>
         }
         }
     </section>
