@@ -2,7 +2,6 @@ import { Injectable, signal, computed, inject } from '@angular/core';
 import { Deck, DeckCard } from '../models/deck.model';
 import { DeckService } from './deck.service';
 import { DeckFormat } from '../models/deck.format';
-import { Observable } from 'rxjs';
 
 @Injectable({
     providedIn: 'root'

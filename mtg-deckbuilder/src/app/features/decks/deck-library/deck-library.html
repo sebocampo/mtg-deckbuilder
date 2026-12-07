@@ -10,21 +10,27 @@
             + Create Deck
         </a>
     </section>
+    <section class="search-field">
+        <input #searchBox type="search" (input)="searchQuery.set(searchBox.value)" placeholder="Search for decks..."
+            aria-label="Search Deck Library" autofocus />
+        <div class="format-filters">
+            @for (format of deckFormats; track format) {
+            <a class="filter-chip" [class.active]="formatQuery() === format" (click)="formatQuery.set(format)">
+                {{ format | titlecase }}
+            </a>
+            }
+        </div>
+    </section>
     <section class="decks-grid">
         @if(error()) {
         <p class="error">{{ error() }}</p>
         }
-        @for (deck of decks(); track deck.id) {
+        @for (deck of filteredDecks(); track deck.id) {
         <a class="deck-card deck-link" [routerLink]="['/decks', deck.id]">
             @if (deck.commanderScryfallId; as scryfallId) {
             @if (commanderCard(scryfallId) | async; as commander) {
             <div class="deck-art" [style.box-shadow]="glow(commander.color_identity)">
                 <img [src]="artCrop(commander)" alt="" loading="lazy" />
-            </div>
-            <div class="mana-colors">
-                @for (color of commander.color_identity; track color) {
-                <span class="mana" [style.background]="manaVar(color)">{{ color }}</span>
-                }
             </div>
             } @else {
             <div class="deck-art deck-art-empty"></div>
@@ -39,15 +45,30 @@
             }
             }
             <div class="deck-info">
+                @if (deck.commanderScryfallId; as scryfallId) {
+                @if (commanderCard(scryfallId) | async; as commander) {
+                <div class="mana-colors">
+                    @for (color of commander.color_identity; track color) {
+                    <span class="mana" [style.background]="manaVar(color)">{{ color }}</span>
+                    }
+                </div>
+                }
+                }
                 <h2>{{ deck.name }}</h2>
-                <h4>{{ deck.format }}</h4>
+                <h4>{{ deck.format | titlecase }}</h4>
                 <p>{{ deckCardCount(deck) }} cards</p>
             </div>
         </a>
         } @empty {
+        @if (filteredDecks().length === 0) {
         <p class="subtitle">
-            No decks yet. Create your first deck!
+            No decks match your search criteria.
         </p>
+        } @else {
+        <p class="subtitle">
+            You have no decks yet. Click the button above to create your first deck!
+        </p>
+        }
         }
     </section>
 

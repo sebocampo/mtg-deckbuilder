@@ -73,7 +73,32 @@
 
   img { display: block; width: 100%; height: 100%; object-fit: cover; }
 }
+
 .deck-art-empty { background: linear-gradient(135deg, var(--surface), var(--background)); }
+
+.filter-chip {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+
+  &.active {
+    color: var(--accent);
+    border-color: var(--accent);
+    text-shadow: 0 0 4px var(--accent);
+    box-shadow: 0 0 12px -2px var(--accent);
+  }
+}
+
+.format-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
 
 @media (max-width: 600px) {
   .content {
