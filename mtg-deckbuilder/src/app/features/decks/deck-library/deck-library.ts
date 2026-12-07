@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DeckStore } from '../data-access/deck.store';
-import { deckCardCount } from '../models/deck.model';
+import { Deck, deckCardCount } from '../models/deck.model';
 import { CardCacheService } from '../../cards/data-access/card-cache';
 import { MtgCard } from '../../cards/models/mtg-card.model';
 import { AsyncPipe } from '@angular/common';
+import { Observable } from 'rxjs/internal/Observable';
 
 const MANA_VARS: Record<string, string> = {
   W: 'var(--mana-w)', U: 'var(--mana-u)', B: 'var(--mana-b)',
@@ -34,6 +35,18 @@ export class DeckLibrary {
 
   protected commanderCard(scryfallId: string) {
     return this.cardCache.getCard(scryfallId);
+  }
+
+  protected showFirstCardImage(deck: Deck): Observable<MtgCard> | null {
+    if (deck.cards.length > 0) {
+      const firstCard = deck.cards[0];
+      return this.cardCache.getCard(firstCard.scryfallId);
+    }
+    return null;
+  }
+
+  protected manaVar(color: string): string {
+    return MANA_VARS[color] ?? 'transparent';
   }
 
   protected glow(colors: string[]): string {
