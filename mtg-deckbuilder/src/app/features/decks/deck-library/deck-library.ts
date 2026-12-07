@@ -38,7 +38,7 @@ export class DeckLibrary {
   }
 
   protected readonly filteredDecks = computed(() => {
-    const query = this.searchQuery().toLowerCase();
+    const query = this.searchQuery().trim().toLowerCase();
     const format = this.formatQuery();
 
     return this.decks().filter(deck => 
