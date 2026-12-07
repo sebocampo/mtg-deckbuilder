@@ -176,7 +176,7 @@ input {
 
 .btn-ghost {
   background: transparent;
-  border-color: #3f465e;
+  border-color: var(--border);
   color: #e5e7eb;
 
   &:hover {

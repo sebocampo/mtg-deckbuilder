@@ -33,7 +33,7 @@ input,
 select {
   width: 100%;
   padding: 14px;
-  border: 1px solid #41465c;
+  border: 1px solid var(--border);
   border-radius: 10px;
   outline: none;
   background: var(--background);

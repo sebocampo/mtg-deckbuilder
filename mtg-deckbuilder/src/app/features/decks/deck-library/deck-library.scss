@@ -11,7 +11,6 @@
 }
 
 .deck-card {
-  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--surface);
@@ -65,6 +64,16 @@
   font-size: 11px;
   font-weight: 900;
 }
+
+.deck-art {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--background);
+  border-radius: 15px 15px 0 0;
+
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+}
+.deck-art-empty { background: linear-gradient(135deg, var(--surface), var(--background)); }
 
 @media (max-width: 600px) {
   .content {

@@ -16,15 +16,23 @@
         }
         @for (deck of decks(); track deck.id) {
         <a class="deck-card deck-link" [routerLink]="['/decks', deck.id]">
+            <a class="deck-card deck-link" [routerLink]="['/decks', deck.id]">
+                @if (deck.commanderScryfallId; as scryfallId) {
+                @if (commanderCard(scryfallId) | async; as commander) {
+                <div class="deck-art" [style.box-shadow]="glow(commander.color_identity)">
+                    <img [src]="artCrop(commander)" alt="" loading="lazy" />
+                </div>
+                } @else {
+                <div class="deck-art deck-art-empty"></div>
+                }
+                } @else {
+                <div class="deck-art deck-art-empty"></div>
+                }
+            </a>
             <div class="deck-info">
                 <h2>{{ deck.name }}</h2>
                 <h4>{{ deck.format }}</h4>
                 <p>{{ deckCardCount(deck) }} cards</p>
-                @if( deck.format === 'COMMANDER') {
-                <p>
-                    {{ deck.commanderScryfallId ? 'Commander selected' : 'No commander yet' }}
-                </p>
-                }
             </div>
         </a>
         } @empty {
