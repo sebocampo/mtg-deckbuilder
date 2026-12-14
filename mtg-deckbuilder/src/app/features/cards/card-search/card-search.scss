@@ -1,37 +1,4 @@
-.search-page {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 32px 24px;
-}
-
-h1 {
-  margin: 8px 0;
-  font-size: 34px;
-}
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.preview-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.85);
-}
-
-.preview-panel {
-  width: min(100%, 380px);
-  max-height: 90dvh;
-  padding: 20px;
-  overflow: auto;
-  border-radius: 18px;
-  background: var(--surface);
+.preview-body {
   text-align: center;
 
   img {
@@ -49,15 +16,6 @@ h1 {
   }
 }
 
-.close-button {
-  display: block;
-  margin-left: auto;
-  margin-bottom: 16px;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  cursor: pointer;
-}
 .deck-actions {
   display: flex;
   flex-direction: column;
@@ -81,16 +39,5 @@ h1 {
 }
 
 @media (max-width: 700px) {
-  .search-page {
-    padding: 24px 16px;
-  }
 
-  .card-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  h1 {
-    font-size: 28px;
-  }
 }

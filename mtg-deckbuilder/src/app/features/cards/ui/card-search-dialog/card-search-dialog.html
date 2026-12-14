@@ -1,6 +1,5 @@
-<div class="overlay" (click)="cancelled.emit()">
-    <div class="panel" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
-
+<app-modal-shell (dismissed)="cancelled.emit()" width="560px">
+    <div class="dialog-body">
         <div class="panel-header">
             <h2>{{ title() }}</h2>
             <button type="button" class="close-button" (click)="cancelled.emit()">✕</button>
@@ -10,7 +9,18 @@
             <input #searchBox type="search" (input)="onSearchText(searchBox.value)" placeholder="Search cards..."
                 aria-label="Search Magic cards" autofocus />
         </div>
-
+        <div class="format-filters">
+            @for (size of pageSizeOptions; track size) {
+            <a class="filter-chip" [class.active]="pageSize() === size" (click)="pageSize.set(size)">
+                {{ size === 'ALL' ? 'All' : size }}
+            </a>
+            }
+            @for (cols of columnOptions; track cols) {
+            <a class="filter-chip" [class.active]="columns() === cols" (click)="columns.set(cols)">
+                {{ cols }} per row
+            </a>
+            }
+        </div>
         @if (error()) {
         <p class="error" role="alert">{{ error() }}</p>
         }
@@ -24,8 +34,8 @@
         <div class="status-message">{{ state.message }}</div>
         } @else {
         <div class="results">
-            <div class="card-grid">
-                @for (card of state.cards; track card.id) {
+            <div class="card-grid" [class.cols-6]="columns() === 6">
+                @for (card of displayedCards(); track card.id) {
                 <button type="button" class="card-result" (click)="cardPicked.emit(card)">
                     @if (getImage(card)) {
                     <img [src]="getImage(card)" [alt]="card.name" />
@@ -41,6 +51,5 @@
         </div>
         }
         }
-
     </div>
-</div>
+</app-modal-shell>

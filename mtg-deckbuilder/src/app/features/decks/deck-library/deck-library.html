@@ -1,4 +1,4 @@
-<main class="content">
+<main class="page">
     <section class="page-heading">
         <div>
             <p class="eyebrow">YOUR COLLECTION</p>
@@ -42,7 +42,7 @@
             @if (deck.commanderScryfallId; as scryfallId) {
             @if (commanderCard(scryfallId) | async; as commander) {
             <div class="deck-art" [style.box-shadow]="glow(commander.color_identity)">
-                <img [src]="artCrop(commander)" alt="" loading="lazy" />
+                <img [src]="getImage(commander, 'art_crop')" alt="" loading="lazy" />
             </div>
             } @else {
             <div class="deck-art deck-art-empty"></div>
@@ -50,7 +50,7 @@
             } @else {
             @if(showFirstCardImage(deck) | async; as firstCard) {
             <div class="deck-art" [style.box-shadow]="glow(firstCard.color_identity)">
-                <img [src]="artCrop(firstCard)" alt="" loading="lazy" />
+                <img [src]="getImage(firstCard, 'art_crop')" alt="" loading="lazy" />
             </div>
             } @else {
             <div class="deck-art deck-art-empty"></div>

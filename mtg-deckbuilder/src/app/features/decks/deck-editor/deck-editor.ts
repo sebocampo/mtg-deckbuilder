@@ -5,7 +5,7 @@ import { DeckStore } from '../data-access/deck.store';
 import { CardCacheService } from '../../cards/data-access/card-cache';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { forkJoin, of, switchMap, catchError, map } from 'rxjs';
-import { MtgCard } from '../../cards/models/mtg-card.model';
+import { getImage, MtgCard } from '../../cards/models/mtg-card.model';
 import { AsyncPipe } from '@angular/common';
 import { Deck, deckCardCount } from '../models/deck.model';
 import { DeckFormat } from '../models/deck.format';
@@ -52,6 +52,8 @@ export class DeckEditor {
 
   protected readonly commanderQuery =
     '((t:legendary t:creature) or o:"can be your commander")';
+
+  protected readonly getImage = getImage;
 
   confirmDelete(): void {
     const deck = this.deckToDelete();

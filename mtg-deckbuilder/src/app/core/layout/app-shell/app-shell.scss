@@ -87,7 +87,7 @@
 
   &.active {
     color: var(--accent);
-    text-shadow: 0 0 4px var(--accent);
+    text-shadow: var(--glow-text);
   }
 }
 

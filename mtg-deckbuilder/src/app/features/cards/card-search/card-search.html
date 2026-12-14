@@ -1,4 +1,4 @@
-<main class="search-page">
+<main class="page wide">
   <div class="page-heading">
     <div>
       @if (isDeckMode && currentDeck) {
@@ -24,7 +24,18 @@
   <div class="search-field">
     <input type="search" [formControl]="searchControl" placeholder="Search for Sol Ring, Atraxa..."
       aria-label="Search Magic cards" />
-
+    <div class="format-filters">
+      @for (size of pageSizeOptions; track size) {
+      <a class="filter-chip" [class.active]="pageSize() === size" (click)="pageSize.set(size)">
+        {{ size === 'ALL' ? 'All' : size }}
+      </a>
+      }
+      @for (cols of columnOptions; track cols) {
+      <a class="filter-chip" [class.active]="columns() === cols" (click)="columns.set(cols)">
+        {{ cols }} per row
+      </a>
+      }
+    </div>
     @if (addedMessage()) {
     <p class="success-message" role="status">
       {{ addedMessage() }}
@@ -59,8 +70,8 @@
     {{ results.message ?? 'No cards found.' }}
   </div>
   } @else {
-  <section class="card-grid">
-    @for (card of results.cards; track card.id) {
+  <section class="card-grid" [class.cols-6]="columns() === 6">
+    @for (card of visibleCards(results.cards); track card.id) {
     <button type="button" class="card-result" (click)="openPreview(card)">
       @if (getImage(card); as image) {
       <img [src]="image" [alt]="card.name" loading="lazy" />
@@ -81,14 +92,9 @@
   }
 
   @if (selectedCard(); as card) {
-  <div class="preview-backdrop" (click)="closePreview()">
-
-    <section class="preview-panel" role="dialog" aria-modal="true" aria-label="Card preview"
-      (click)="$event.stopPropagation()">
-
-      <button class="close-button" type="button" (click)="closePreview()">
-        Close
-      </button>
+  <app-modal-shell width="380px" (dismissed)="closePreview()">
+    <div class="preview-body">
+      <button class="close-button" type="button" (click)="closePreview()">Close</button>
 
       @if (getImage(card); as image) {
       <img [src]="image" [alt]="card.name" />
@@ -114,8 +120,7 @@
         </button>
       </div>
       }
-
-    </section>
-  </div>
+    </div>
+  </app-modal-shell>
   }
 </main>

@@ -5,8 +5,3 @@ export interface SearchState {
     cards: MtgCard[];
     message?: string;
 }
-
-export interface SearchResult {
-    noCardFound: 'No matching cards found.';
-    unableToSearch: 'Unable to search cards. Please try again.';
-}

@@ -1,4 +1,4 @@
-<main class="editor-page">
+<main class="page">
   <a routerLink="/decks" class="back-link">
     ← Back to Decks
   </a>
@@ -76,7 +76,7 @@
 
         @if (card.image_uris?.normal; as image) {
         <img [src]="image" [alt]="card.name" loading="lazy" />
-        } @else if (card.card_faces?.[0]?.image_uris?.normal; as image) {
+        } @else if (getImage(card); as image) {
         <img [src]="image" [alt]="card.name" loading="lazy" />
         }
 

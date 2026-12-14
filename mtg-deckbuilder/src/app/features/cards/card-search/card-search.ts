@@ -1,5 +1,5 @@
 
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import {
@@ -17,11 +17,12 @@ import { DeckStore } from '../../decks/data-access/deck.store';
 import { ScryfallService } from '../data-access/scryfall';
 import { getImage, MtgCard } from '../models/mtg-card.model';
 import { SearchState } from '../models/search-state.model';
+import { ModalShell } from '../../../shared/ui/modal-shell/modal-shell';
 
 @Component({
   selector: 'app-card-search',
   standalone: true,
-  imports: [ReactiveFormsModule, AsyncPipe],
+  imports: [ReactiveFormsModule, AsyncPipe, ModalShell],
   templateUrl: './card-search.html',
   styleUrl: './card-search.scss'
 })
@@ -49,6 +50,17 @@ export class CardSearch {
   protected readonly searchControl = new FormControl('', {
     nonNullable: true
   });
+
+  protected readonly pageSizeOptions: (number | 'ALL')[] = [5, 10, 15, 'ALL'];
+  protected readonly pageSize = signal<number | 'ALL'>('ALL');
+
+  protected readonly columnOptions = [4, 6];
+  protected readonly columns = signal(4);
+
+  protected visibleCards(cards: MtgCard[]): MtgCard[] {
+    const size = this.pageSize();
+    return size === 'ALL' ? cards : cards.slice(0, size);
+  }
 
   protected readonly getImage = getImage;
 

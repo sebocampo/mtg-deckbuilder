@@ -1,0 +1,7 @@
+<div class="overlay" (click)="dismissed.emit()">
+  <div class="panel" role="dialog" aria-modal="true"
+       [style.width]="'min(100%, ' + width() + ')'"
+       (click)="$event.stopPropagation()">
+    <ng-content />
+  </div>
+</div>

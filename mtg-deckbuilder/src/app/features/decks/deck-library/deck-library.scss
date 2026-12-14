@@ -1,9 +1,3 @@
-.content {
-  width: min(1100px, 100%);
-  margin: 0 auto;
-  padding: 36px 24px;
-}
-
 .decks-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -80,34 +74,7 @@
 
 .deck-art-empty { background: linear-gradient(135deg, var(--surface), var(--background)); }
 
-.filter-chip {
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
-
-  &.active {
-    color: var(--accent);
-    border-color: var(--accent);
-    text-shadow: 0 0 4px var(--accent);
-    box-shadow: 0 0 12px -2px var(--accent);
-  }
-}
-
-.format-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
 @media (max-width: 600px) {
-  .content {
-    padding: 24px 16px;
-  }
 
   .decks-grid, .decks-grid.cols-6 {
     grid-template-columns: repeat(2, minmax(0, 1fr));

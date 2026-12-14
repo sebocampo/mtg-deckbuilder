@@ -38,9 +38,9 @@ export interface ScryfallSearchResponse {
     data: MtgCard[];
 }
 
-export function getImage(card: MtgCard): string {
-    return card.image_uris?.normal
+export function getImage(card: MtgCard, size: 'normal' | 'art_crop' = 'normal'): string {
+    return card.image_uris?.[size]
         ?? card.card_faces?.find(face => face.image_uris)
-            ?.image_uris?.normal
+            ?.image_uris?.[size]
         ?? '';
 }

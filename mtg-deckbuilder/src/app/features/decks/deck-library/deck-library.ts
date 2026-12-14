@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { DeckStore } from '../data-access/deck.store';
 import { Deck, deckCardCount } from '../models/deck.model';
 import { CardCacheService } from '../../cards/data-access/card-cache';
-import { MtgCard } from '../../cards/models/mtg-card.model';
+import { getImage, MtgCard } from '../../cards/models/mtg-card.model';
 import { AsyncPipe, TitleCasePipe } from '@angular/common';
 import { Observable } from 'rxjs';
 import { DeckFormat } from '../models/deck.format';
@@ -45,6 +45,8 @@ export class DeckLibrary {
 
   private readonly cardCache = inject(CardCacheService);
 
+  protected readonly getImage = getImage;
+
   ngOnInit() {
     this.deckStore.clearError();
     this.deckStore.loadDecks();
@@ -80,10 +82,5 @@ export class DeckLibrary {
     return colors
       .map(c => `0 0 16px -2px ${MANA_VARS[c] ?? 'transparent'}`)
       .join(', ');
-  }
-
-  protected artCrop(card: MtgCard): string {
-    return card.image_uris?.art_crop
-      ?? card.card_faces?.[0]?.image_uris?.art_crop ?? '';
   }
 }
