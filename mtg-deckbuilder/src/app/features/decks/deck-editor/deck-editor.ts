@@ -40,6 +40,17 @@ export class DeckEditor {
 
   protected readonly error = this.deckStore.error;
 
+  protected readonly pageSizeOptions: (number | 'ALL')[] = [5, 10, 15, 'ALL'];
+  protected readonly pageSize = signal<number | 'ALL'>('ALL');
+
+  protected readonly columnOptions = [4, 6];
+  protected readonly columns = signal(4);
+
+  protected visibleCards<T>(cards: T[]): T[] {
+    const size = this.pageSize();
+    return size === 'ALL' ? cards : cards.slice(0, size);
+  }
+
   ngOnInit() {
     this.deckStore.clearError();
     this.editing.set(false);

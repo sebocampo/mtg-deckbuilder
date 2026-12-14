@@ -68,15 +68,24 @@
   }
   <section class="deck-cards">
     <h2>Cards in Deck</h2>
-
+    <div class="format-filters">
+      @for (size of pageSizeOptions; track size) {
+      <a class="filter-chip" [class.active]="pageSize() === size" (click)="pageSize.set(size)">
+        {{ size === 'ALL' ? 'All' : size }}
+      </a>
+      }
+      @for (cols of columnOptions; track cols) {
+      <a class="filter-chip" [class.active]="columns() === cols" (click)="columns.set(cols)">
+        {{ cols }} per row
+      </a>
+      }
+    </div>
     @if (cards$ | async; as cards) {
-    <div class="card-grid">
-      @for (card of cards; track card.id) {
+    <div class="card-grid" [class.cols-6]="columns() === 6">
+      @for (card of visibleCards(cards); track card.id) {
       <div class="deck-card-tile">
 
         @if (getImage(card); as image) {
-        <img [src]="image" [alt]="card.name" loading="lazy" />
-        } @else if (getImage(card); as image) {
         <img [src]="image" [alt]="card.name" loading="lazy" />
         }
 
