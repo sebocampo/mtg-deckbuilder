@@ -27,6 +27,19 @@ export class DeckLibrary {
   protected readonly error = this.deckStore.error;
   protected readonly deckCardCount = deckCardCount;
   protected readonly searchQuery = signal('');
+
+  protected readonly pageSizeOptions: (number | 'ALL')[] = [5, 10, 15, 'ALL'];
+  protected readonly pageSize = signal<number | 'ALL'>('ALL');
+
+  protected readonly columnOptions = [4, 6];
+  protected readonly columns = signal(4);
+
+  protected readonly displayedDecks = computed(() => {
+    const size = this.pageSize();
+    const decks = this.filteredDecks();
+    return size === 'ALL' ? decks : decks.slice(0, size);
+  });
+
   protected readonly formatQuery = signal<DeckFormat | 'ALL'>('ALL');
   protected readonly deckFormats: (DeckFormat | 'ALL')[] = ['ALL', ...Object.values(DeckFormat)];
 
@@ -41,10 +54,10 @@ export class DeckLibrary {
     const query = this.searchQuery().trim().toLowerCase();
     const format = this.formatQuery();
 
-    return this.decks().filter(deck => 
+    return this.decks().filter(deck =>
       (format === 'ALL' || deck.format === format) &&
-        (!query || deck.name.toLowerCase().includes(query)));
-    });
+      (!query || deck.name.toLowerCase().includes(query)));
+  });
 
   protected commanderCard(scryfallId: string) {
     return this.cardCache.getCard(scryfallId);

@@ -21,11 +21,23 @@
             }
         </div>
     </section>
-    <section class="decks-grid">
+    <div class="format-filters">
+        @for (size of pageSizeOptions; track size) {
+        <a class="filter-chip" [class.active]="pageSize() === size" (click)="pageSize.set(size)">
+            {{ size === 'ALL' ? 'All' : size }}
+        </a>
+        }
+        @for (cols of columnOptions; track cols) {
+        <a class="filter-chip" [class.active]="columns() === cols" (click)="columns.set(cols)">
+            {{ cols }} per row
+        </a>
+        }
+    </div>
+    <section class="decks-grid" [class.cols-6]="columns() === 6">
         @if(error()) {
         <p class="error">{{ error() }}</p>
         }
-        @for (deck of filteredDecks(); track deck.id) {
+        @for (deck of displayedDecks(); track deck.id) {
         <a class="deck-card deck-link" [routerLink]="['/decks', deck.id]">
             @if (deck.commanderScryfallId; as scryfallId) {
             @if (commanderCard(scryfallId) | async; as commander) {
