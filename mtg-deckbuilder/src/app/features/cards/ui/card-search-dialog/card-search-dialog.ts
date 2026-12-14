@@ -10,7 +10,6 @@ import { ModalShell } from '../../../../shared/ui/modal-shell/modal-shell';
     standalone: true,
     templateUrl: './card-search-dialog.html',
     styleUrl: './card-search-dialog.scss',
-    host: { '(document:keydown.escape)': 'cancelled.emit()' },
     imports: [ModalShell]
 })
 export class CardSearchDialog {
@@ -28,7 +27,7 @@ export class CardSearchDialog {
     protected readonly pageSize = signal<number | 'ALL'>('ALL');
 
     protected readonly columnOptions = [4, 6];
-    protected readonly columns = signal(4);
+    protected readonly columns = signal(6);
 
     protected readonly displayedCards = computed(() => {
         const size = this.pageSize();

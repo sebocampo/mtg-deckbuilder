@@ -74,7 +74,7 @@
       @for (card of cards; track card.id) {
       <div class="deck-card-tile">
 
-        @if (card.image_uris?.normal; as image) {
+        @if (getImage(card); as image) {
         <img [src]="image" [alt]="card.name" loading="lazy" />
         } @else if (getImage(card); as image) {
         <img [src]="image" [alt]="card.name" loading="lazy" />
